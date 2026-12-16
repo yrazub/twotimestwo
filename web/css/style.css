@@ -256,3 +256,129 @@ nav a{cursor:pointer;user-select:none}
 .lang{height:34px;min-width:46px;padding:0 10px;border-radius:999px;background:var(--panel);border:1px solid var(--panel-b);color:var(--text);font-weight:900;font-size:14px;margin-left:10px}
 .lang:hover{border-color:var(--accent2)}
 .seg.langs{margin-left:0;align-self:flex-start}
+
+/* ===== Телефони ===== */
+@media (max-width:640px){
+  html,body{overflow-x:hidden}
+  header{display:flex;flex-wrap:wrap;gap:6px 6px;padding:8px 10px 6px}
+  header{flex-wrap:wrap}
+  .logo{font-size:16px;gap:6px;flex:1;min-width:0}
+  .logo span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .logo img{flex:none}
+  .logo svg,.logo img{width:28px;height:28px}
+  .hello{display:none}
+  .qmain .input{width:100%;display:flex;justify-content:center}
+  .mbtns .btn{font-size:16px;padding:12px 18px}
+  .stat{font-size:15px;margin-left:0}
+  .lang{height:30px;min-width:38px;padding:0 6px;font-size:12px;margin-left:2px}
+  .theme{width:52px;height:30px;margin-left:2px}
+  .theme i{width:22px;height:22px;top:3px}
+  .light .theme i{left:25px}
+  .gear{width:30px;height:30px;font-size:15px;margin-left:2px}
+  nav{order:10;width:100%;margin:0;padding:4px;gap:4px}
+  nav a{flex:1;text-align:center;padding:7px 2px;font-size:14px}
+  main{padding:4px 10px 12px}
+
+  .cols{gap:8px}
+  .row{font-size:16px;padding:4px 0}
+  .hint{font-size:13px}
+
+  .dim{overflow:auto;padding:10px 0;place-items:start center}
+  .modal{padding:18px 16px 18px;border-radius:22px}
+  .modal h2{font-size:22px;padding-right:44px}
+  .modal .planet{width:44px;height:44px;font-size:20px}
+  .big-rows{gap:4px 10px}
+  .big-rows div{font-size:21px;padding:3px 8px}
+  .close{top:14px;right:14px}
+
+  .quiz{gap:12px}
+  .qmain{padding:12px 12px 14px}
+  .qtop{flex-wrap:wrap;gap:4px 10px;font-size:14px}
+  .qtop .title{font-size:17px}
+  .dots{margin-left:0;width:100%;gap:4px;flex-wrap:wrap}
+  .dots i{width:11px;height:11px}
+  .dots i.cur{outline-width:2px;outline-offset:1px}
+  .question,.question[style]{font-size:min(13vw,60px)!important;margin:10px 0!important;white-space:nowrap;letter-spacing:0}
+  .answers{width:100%;grid-template-columns:repeat(2,1fr);gap:10px}
+  .ans{height:72px;font-size:38px;border-radius:18px}
+  .ans small{top:6px;left:10px;font-size:12px}
+  .kp{width:100%;display:flex;flex-direction:column;align-items:center}
+  .display,#view-train .kp .display{width:100%;max-width:300px;height:58px;font-size:40px;margin-bottom:8px;border-radius:16px}
+  .display .caret{height:38px}
+  .pad{width:100%;max-width:300px;grid-template-columns:repeat(3,1fr);gap:8px}
+  .key,#view-train .kp .key{height:52px;font-size:28px;border-radius:14px}
+  .key.del{font-size:24px}.key.go{font-size:26px}
+  .feedback{font-size:17px;min-height:24px;margin-top:8px}
+  .feedback .btn{padding:8px 16px;font-size:16px}
+  .fuel{margin-top:8px;gap:8px}
+  .fuel svg{width:28px!important;height:28px!important}
+  .fuel .bar{height:16px}
+  .fuel b{font-size:18px;min-width:48px}
+  .side{padding:14px}
+  .seg span{padding:5px 10px;font-size:13px}
+
+  .tests{grid-template-columns:repeat(2,1fr);gap:10px;align-content:start}
+  .tcard{min-height:0;padding:12px;gap:6px}
+  .tcard .icon{font-size:30px}
+  .tcard h2{font-size:17px}
+  .tcard ul{font-size:12.5px;line-height:1.35;padding-left:16px}
+  .tcard .btn{padding:9px 18px;font-size:16px}
+
+  .result{padding:20px 14px}
+  .result h2{font-size:28px}
+  .result .big{font-size:18px}
+  .result .mist div{font-size:18px;padding:8px 12px}
+  .medal{font-size:60px}
+
+  .map{padding:12px 10px}
+  .sgrid{grid-template-columns:22px repeat(10,1fr);gap:3px}
+  .s{font-size:11px;border-radius:6px;min-height:26px}
+  .sgrid .h{font-size:12px}
+  .legend{flex-wrap:wrap;gap:8px 14px;font-size:13px}
+  .right .panel{padding:14px}
+  .galaxy .planet{width:42px;height:42px;font-size:17px}
+  .hist{font-size:13px}
+  .hist td{white-space:normal}
+  .settings{width:94vw}
+}
+
+/* Телефон горизонтально */
+@media (max-height:500px) and (min-width:560px){
+  html,body{overflow-x:hidden}
+  header{padding:6px 14px;gap:8px;flex-wrap:nowrap}
+  .logo{font-size:17px}.logo span{display:none}
+  .logo svg,.logo img{width:30px;height:30px}
+  .hello{font-size:13px}
+  nav{margin-left:auto;padding:3px}
+  nav a{padding:5px 12px;font-size:14px}
+  .stat{font-size:15px;margin-left:4px}
+  .lang,.theme,.gear{height:30px;margin-left:4px}
+  .gear{width:30px}.theme{width:52px}.theme i{width:22px;height:22px}.light .theme i{left:25px}
+  main{padding:2px 14px 10px}
+  .dim{overflow:auto;padding:8px 0;place-items:start center}
+  .modal{padding:14px 20px}
+  .big-rows div{font-size:20px;padding:1px 10px}
+  .modal h2{font-size:22px;margin-bottom:6px}
+  .mbtns{margin-top:8px}
+  .qmain{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"top top" "fuel fuel" "q in" "fb in";align-items:center;column-gap:20px;padding:10px 16px}
+  .qmain .qtop{grid-area:top;flex-wrap:wrap;font-size:14px}
+  .qmain .fuel{grid-area:fuel;margin-top:4px}
+  .qmain .question{grid-area:q}
+  .qmain .input{grid-area:in;width:100%}
+  .qmain .feedback{grid-area:fb}
+  .dots i{width:11px;height:11px}
+  .question,.question[style]{font-size:52px!important;margin:4px 0!important;white-space:nowrap;text-align:center}
+  .answers{grid-template-columns:repeat(2,1fr);gap:8px;width:100%}
+  .ans{height:62px;font-size:34px}
+  .display,#view-train .kp .display{width:100%;height:44px;font-size:30px;margin-bottom:6px}
+  .display .caret{height:30px}
+  .pad{grid-template-columns:repeat(3,1fr);gap:6px;width:100%}
+  .key,#view-train .kp .key{height:40px;font-size:22px}
+  .feedback{font-size:16px;margin-top:4px}
+  .fuel .bar{height:14px}.fuel b{font-size:18px}
+  .tests{grid-template-columns:repeat(4,1fr);gap:10px}
+  .tcard{min-height:0;padding:12px;gap:6px}
+  .tcard .icon{font-size:28px}.tcard h2{font-size:17px}
+  .tcard ul{font-size:12.5px;line-height:1.35;padding-left:16px}
+  .tcard .btn{padding:8px 16px;font-size:15px}
+}
