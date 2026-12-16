@@ -1,6 +1,6 @@
 # TwoTimesTwo 🚀
 
-A space-themed app for learning the multiplication table. It runs as a desktop app on macOS (Electron) and as a plain website in any browser. The interface is in Ukrainian; English support is planned.
+A space-themed app for learning the multiplication table. It runs as a desktop app on macOS (Electron) and as a plain website in any browser. The interface is in English by default and also available in Ukrainian (switch with the EN/UA button or in the profile).
 
 ## Features
 
@@ -13,7 +13,7 @@ A space-themed app for learning the multiplication table. It runs as a desktop a
   - one minute: answer as many problems as you can in 60 seconds; every answer moves on, right or wrong, and the app keeps your record.
 - **Difficulty**: a problem's difficulty is its smaller factor (×10 counts as easy). Tests aim for an average difficulty of about 5, with no repeats and few easy problems.
 - **Progress**: a star map of learned facts, a "planet" for every mastered number, and test history.
-- Dark and light themes, the child's name, and a profile reset.
+- Dark and light themes, Ukrainian and English, the child's name, and a profile reset.
 
 ## Running
 
@@ -36,5 +36,6 @@ The app is not signed with an Apple Developer certificate, so on first launch ma
 
 - `web/`: the app itself (HTML, CSS, plain JavaScript), works in any browser
 - `web/js/generator.js`: problem generator with difficulty rules
+- `web/js/i18n.js`: all interface texts in Ukrainian and English
 - `main.js`: Electron wrapper that opens `web/index.html`
 - `tests/`: tests for the generator (`npm test`)
