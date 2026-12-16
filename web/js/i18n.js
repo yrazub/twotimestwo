@@ -180,17 +180,14 @@
   };
 
   const LANGS = { uk: 'Українська', en: 'English' };
-  let lang = 'uk';
+  let lang = 'en';
 
   const I18n = {
     LANGS,
     get lang() { return lang; },
-    set lang(v) { lang = STR[v] ? v : 'uk'; document.documentElement.lang = lang; },
-    /** Мова за замовчуванням: англійська, якщо система не українська/російська. */
-    detect() {
-      const l = (navigator.language || 'uk').toLowerCase();
-      return l.startsWith('uk') || l.startsWith('ru') ? 'uk' : 'en';
-    },
+    set lang(v) { lang = STR[v] ? v : 'en'; document.documentElement.lang = lang; },
+    /** Мова за замовчуванням, поки користувач не вибрав іншу. */
+    detect() { return 'en'; },
     locale() { return lang === 'uk' ? 'uk-UA' : 'en-GB'; },
     t(key, params) {
       const v = STR[lang][key] ?? STR.uk[key];

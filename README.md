@@ -1,6 +1,6 @@
 # TwoTimesTwo 🚀
 
-A space-themed app for learning the multiplication table. It runs as a desktop app on macOS (Electron) and as a plain website in any browser. The interface is available in Ukrainian and English (switch with the UA/EN button or in the profile).
+A space-themed app for learning the multiplication table. It runs as a desktop app on macOS (Electron) and as a plain website in any browser. The interface is in English by default and also available in Ukrainian (switch with the EN/UA button or in the profile).
 
 ## Features
 
