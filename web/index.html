@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+  <title>Табличка множення</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme-init.js"></script>
+</head>
+<body>
+  <div class="stars"></div><div class="stars2"></div>
+  <div class="app">
+    <header>
+      <div class="logo">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(45 32 32)"><path d="M32 4c9 8 13 19 13 30v12H19V34C19 23 23 12 32 4z" fill="#eef1ff"/><circle cx="32" cy="26" r="6" fill="#34d6ff" stroke="#7c5cff" stroke-width="3"/><path d="M19 38l-8 10h8zM45 38l8 10h-8z" fill="#7c5cff"/><path d="M25 46h14l-3 10h-8z" fill="#ffb347"/><path d="M28 56h8l-4 7z" fill="#ffd166"/></g></svg>
+        Табличка множення
+      </div>
+      <div class="hello" id="hello" title="Змінити ім'я"></div>
+      <nav id="nav">
+        <a data-view="table">Таблиця</a>
+        <a data-view="train">Тренування</a>
+        <a data-view="tests">Тести</a>
+        <a data-view="progress">Прогрес</a>
+      </nav>
+      <div class="stat" title="Зірки за правильні відповіді">★ <span id="stars">0</span></div>
+      <button class="theme" id="theme" title="Темна або світла тема" aria-label="Перемкнути тему"><i></i></button>
+      <button class="gear" id="gear" title="Профіль" aria-label="Профіль">⚙</button>
+    </header>
+    <main id="main">
+      <section class="view" id="view-table"></section>
+      <section class="view" id="view-train"></section>
+      <section class="view" id="view-tests"></section>
+      <section class="view" id="view-run"></section>
+      <section class="view" id="view-result"></section>
+      <section class="view" id="view-progress"></section>
+    </main>
+  </div>
+  <div id="overlay"></div>
+
+  <script src="js/generator.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
