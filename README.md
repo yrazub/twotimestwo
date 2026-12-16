@@ -1,26 +1,26 @@
-# Табличка множення 🚀
+# TwoTimesTwo 🚀
 
-Застосунок для вивчення таблички множення українською, у космічному стилі. Працює як програма для Mac (Electron) і як звичайний сайт у браузері.
+A space-themed app for learning the multiplication table. It runs as a desktop app on macOS (Electron) and as a plain website in any browser. The interface is in Ukrainian; English support is planned.
 
-## Що вміє
+## Features
 
-- **Таблиця**: уся табличка від 1 × 1 до 10 × 10 на одному екрані у вигляді готових записів «4 × 7 = 28». Клік по колонці відкриває збільшену табличку на це число.
-- **Тренування**: приклади на вибрані числа, відповідь з 4 варіантів або на екранній клавіатурі, картки-підказки з малюнками.
-- **Тести**:
-  - простий тест: 10 прикладів, 4 варіанти відповіді;
-  - тест з власною відповіддю: 10 прикладів без обмеження часу, екранна клавіатура;
-  - екзамен: 20 прикладів за 2 хвилини, перша ж помилка означає, що екзамен не складено.
-- **Складність**: складність прикладу дорівнює меншому множнику (множення на 10 вважається легким). Тести мають середню складність близько 5, без повторів і з мінімумом легких прикладів.
-- **Прогрес**: зоряна карта вивчених прикладів, «планети» за вивчені числа, історія тестів.
-- Темна і світла тема, ім'я дитини, очищення профілю.
+- **Table**: the whole table from 1 × 1 to 10 × 10 on one screen, written out as ready-made facts like "4 × 7 = 28". Clicking a column opens an enlarged table for that number.
+- **Practice**: problems for the chosen numbers, answered with 4 options or an on-screen keypad, with picture cards and tips.
+- **Tests**:
+  - simple test: 10 problems, pick one of 4 answers;
+  - typed-answer test: 10 problems, no time limit, on-screen keypad;
+  - exam: 20 problems in 2 minutes; the first mistake fails the exam.
+- **Difficulty**: a problem's difficulty is its smaller factor (×10 counts as easy). Tests aim for an average difficulty of about 5, with no repeats and few easy problems.
+- **Progress**: a star map of learned facts, a "planet" for every mastered number, and test history.
+- Dark and light themes, the child's name, and a profile reset.
 
-## Запуск
+## Running
 
 ```bash
 npm install
-npm start          # відкрити як програму (Electron)
-npm test           # перевірити генератор прикладів
-npm run dist       # зібрати DMG для Mac (на Mac)
+npm start          # open as a desktop app (Electron)
+npm test           # test the problem generator
+npm run dist       # build a macOS DMG (on a Mac)
 ```
 
-У браузері достатньо відкрити `web/index.html` або розмістити папку `web/` на будь-якому статичному хостингу.
+To use it in a browser, open `web/index.html`, or host the `web/` folder on any static hosting.
