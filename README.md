@@ -9,7 +9,8 @@ A space-themed app for learning the multiplication table. It runs as a desktop a
 - **Tests**:
   - simple test: 10 problems, pick one of 4 answers;
   - typed-answer test: 10 problems, no time limit, on-screen keypad;
-  - exam: 20 problems in 2 minutes; the first mistake fails the exam.
+  - exam: 20 problems in 100 seconds; the first mistake fails the exam;
+  - one minute: answer as many problems as you can in 60 seconds; every answer moves on, right or wrong, and the app keeps your record.
 - **Difficulty**: a problem's difficulty is its smaller factor (×10 counts as easy). Tests aim for an average difficulty of about 5, with no repeats and few easy problems.
 - **Progress**: a star map of learned facts, a "planet" for every mastered number, and test history.
 - Dark and light themes, the child's name, and a profile reset.
