@@ -1,6 +1,6 @@
 # TwoTimesTwo 🚀
 
-A space-themed app for learning the multiplication table. It runs as a desktop app on macOS (Electron) and as a plain website in any browser. The interface is in English by default and also available in Ukrainian (switch with the EN/UA button or in the profile).
+A space-themed app for learning the multiplication table. It runs as a desktop app on macOS and Windows (Electron) and as a plain website in any browser. The interface is in English by default and also available in Ukrainian (switch with the EN/UA button or in the profile).
 
 ## Features
 
@@ -22,6 +22,7 @@ npm install
 npm start          # open as a desktop app (Electron)
 npm test           # test the problem generator
 npm run dist       # build a macOS DMG (on a Mac)
+npm run dist:win   # build a Windows installer (on Windows)
 ```
 
 To use it in a browser, open `web/index.html`, or host the `web/` folder on any static hosting (GitHub Pages, Netlify, Cloudflare Pages). In the browser, progress is stored in that browser's local storage.
@@ -31,6 +32,10 @@ To use it in a browser, open `web/index.html`, or host the `web/` folder on any 
 Every push to `main` and every pull request builds a DMG on GitHub Actions (workflow **Build**). Download it from the run's **Artifacts** section, open it and drag the app to **Applications**.
 
 The app is not signed with an Apple Developer certificate, so on first launch macOS will warn about an unidentified developer. Right-click the app, choose **Open**, then confirm once.
+
+## Windows installer
+
+The same **Build** workflow also builds a Windows installer (`TwoTimesTwo-<version>-setup.exe`, x64 and ARM). Download the `TwoTimesTwo-windows` artifact, unzip it and run the installer. It is not code-signed, so Windows SmartScreen may show "Windows protected your PC": click **More info**, then **Run anyway**.
 
 ## Project layout
 
