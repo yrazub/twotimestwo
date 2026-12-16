@@ -23,4 +23,17 @@ npm test           # test the problem generator
 npm run dist       # build a macOS DMG (on a Mac)
 ```
 
-To use it in a browser, open `web/index.html`, or host the `web/` folder on any static hosting.
+To use it in a browser, open `web/index.html`, or host the `web/` folder on any static hosting (GitHub Pages, Netlify, Cloudflare Pages). In the browser, progress is stored in that browser's local storage.
+
+## macOS DMG
+
+Every push to `main` and every pull request builds a DMG on GitHub Actions (workflow **Build**). Download it from the run's **Artifacts** section, open it and drag the app to **Applications**.
+
+The app is not signed with an Apple Developer certificate, so on first launch macOS will warn about an unidentified developer. Right-click the app, choose **Open**, then confirm once.
+
+## Project layout
+
+- `web/`: the app itself (HTML, CSS, plain JavaScript), works in any browser
+- `web/js/generator.js`: problem generator with difficulty rules
+- `main.js`: Electron wrapper that opens `web/index.html`
+- `tests/`: tests for the generator (`npm test`)
