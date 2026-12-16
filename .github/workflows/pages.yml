@@ -1,8 +1,10 @@
 name: Publish to GitHub Pages
 
-# Публікує папку web/ як сайт. Запускається вручну (Actions → Publish to GitHub Pages → Run workflow).
-# Перед першим запуском у Settings → Pages має бути вибрано Source: GitHub Actions.
+# Публікує папку web/ як сайт https://yrazub.github.io/twotimestwo/
+# після кожного злиття в main, а також вручну (Actions → Publish to GitHub Pages → Run workflow).
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
