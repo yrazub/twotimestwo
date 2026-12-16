@@ -6,11 +6,13 @@
   const h = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
   const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  const EXAM_SECONDS = 120;
+  const EXAM_SECONDS = 100;
+  const MINUTE_SECONDS = 60;
   const TESTS = {
     simple: { title: 'Простий тест', count: 10, maxEasy: 1, input: 'choice', timed: false, stopOnError: false },
     manual: { title: 'Тест з власною відповіддю', count: 10, maxEasy: 1, input: 'keypad', timed: false, stopOnError: false },
-    exam: { title: 'Екзамен', count: 20, maxEasy: 0, input: 'keypad', timed: true, stopOnError: true }
+    exam: { title: 'Екзамен', count: 20, maxEasy: 0, input: 'keypad', timed: true, seconds: EXAM_SECONDS, stopOnError: true },
+    minute: { title: 'Хвилина', count: 20, maxEasy: 1, input: 'keypad', timed: true, seconds: MINUTE_SECONDS, stopOnError: false, endless: true }
   };
   const TIPS = {
     1: 'Будь-яке число, помножене на 1, не змінюється: 7 × 1 = 7.',
@@ -63,6 +65,7 @@
     document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.view === navKey));
     if (view === 'progress') renderProgress();
     if (view === 'train') renderTrain();
+    if (view === 'tests') renderTests();
   }
   document.querySelectorAll('#nav a').forEach(a => a.addEventListener('click', () => show(a.dataset.view)));
 
@@ -266,26 +269,29 @@
     $('#view-tests').innerHTML = `<div class="tests">
       ${card('simple', '🪐', ['10 прикладів', 'обери відповідь з 4 варіантів', 'час не рахуємо'])}
       ${card('manual', '🛰️', ['10 прикладів', 'набери відповідь на екранній клавіатурі', 'час не рахуємо'])}
-      ${card('exam', '🚀', ['20 прикладів', `${EXAM_SECONDS / 60} хвилини на все`, 'перша ж помилка означає, що екзамен не складено'])}
+      ${card('exam', '🚀', ['20 прикладів', `${EXAM_SECONDS} секунд на все`, 'перша ж помилка означає, що екзамен не складено'])}
+      ${card('minute', '⏱️', ['розв\'яжи якомога більше прикладів за 1 хвилину', 'після кожної відповіді одразу наступний приклад', `рекорд: ${bestMinute() || '—'}`])}
     </div>`;
     $('#view-tests').querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => startRun(b.dataset.t)));
   }
 
+  const bestMinute = () => Store.history.filter(r => r.type === 'minute').reduce((m, r) => Math.max(m, r.score), 0);
+
   let run = null;
   function startRun(type) {
     const cfg = TESTS[type];
-    run = { type, cfg, items: Gen.makeTest({ count: cfg.count, maxEasy: cfg.maxEasy, mistakes: Store.mistakes() }), i: 0, marks: [], wrong: [], start: Date.now(), timer: null, locked: false, input: null };
+    run = { type, cfg, best: bestMinute(), items: Gen.makeTest({ count: cfg.count, maxEasy: cfg.maxEasy, mistakes: Store.mistakes() }), i: 0, marks: [], wrong: [], start: Date.now(), timer: null, locked: false, input: null };
     show('run');
     renderRun();
     if (cfg.timed) run.timer = setInterval(tick, 250);
   }
   function stopRun() { if (run && run.timer) clearInterval(run.timer); if (run) run.timer = null; }
-  function secondsLeft() { return Math.max(0, EXAM_SECONDS - (Date.now() - run.start) / 1000); }
+  function secondsLeft() { return Math.max(0, run.cfg.seconds - (Date.now() - run.start) / 1000); }
   function tick() {
     if (!run) return;
     const left = secondsLeft();
     const bar = $('#fuel-bar'), txt = $('#fuel-txt');
-    if (bar) bar.style.width = (left / EXAM_SECONDS * 100) + '%';
+    if (bar) bar.style.width = (left / run.cfg.seconds * 100) + '%';
     if (txt) txt.textContent = `${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, '0')}`;
     if (left <= 0) finishRun('timeout');
   }
@@ -294,16 +300,22 @@
     const { cfg, items, i } = run;
     const q = items[i];
     const v = $('#view-run');
-    const side = run.type === 'exam'
-      ? `<h3>Правила екзамену</h3><div class="rule">${cfg.count} прикладів, ${EXAM_SECONDS / 60} хвилини. Будь-яка помилка означає, що екзамен не складено.</div>
+    const answered = run.marks.length, right = run.marks.filter(m => m === 'ok').length;
+    const last = run.last ? `<div class="feedback ${run.last.ok ? 'ok' : 'bad'}">${run.last.a} × ${run.last.b} = ${run.last.val} ${run.last.ok ? '✓' : `✗ (${run.last.a * run.last.b})`}</div>` : '<div class="feedback"></div>';
+    const side = run.type === 'minute'
+      ? `<h3>Хвилина</h3><div class="tip">Розв'яжи якомога більше прикладів за ${MINUTE_SECONDS} секунд. Після кожної відповіді одразу йде наступний приклад, навіть якщо відповідь неправильна.</div>
+         <div class="card-pic" style="text-align:center"><div class="tip muted">Правильно</div><div style="font-size:56px;font-weight:900;color:var(--ok)">${right}</div><div class="tip muted">з ${answered} ${plural(answered, 'відповіді', 'відповідей', 'відповідей')}</div></div>
+         <div class="tip muted">Рекорд: <b style="color:var(--gold)">${run.best || '—'}</b></div>${last}`
+      : run.type === 'exam'
+      ? `<h3>Правила екзамену</h3><div class="rule">${cfg.count} прикладів, ${EXAM_SECONDS} секунд. Будь-яка помилка означає, що екзамен не складено.</div>
          <div class="tip muted">Середня складність цього екзамену: <b style="color:var(--text)">${Gen.averageComplexity(items).toFixed(1).replace('.', ',')}</b>. Без повторів і без множення на 1.</div>
          <div class="card-pic" style="text-align:center"><div style="font-size:44px">🏅</div><div class="tip">За складений екзамен отримаєш значок <b>«Космонавт»</b></div></div>`
       : `<h3>Як відповідати</h3><div class="tip">${cfg.input === 'choice' ? 'Натискай на правильну відповідь мишкою або клавішами 1–4.' : 'Натискай великі кнопки з цифрами. <b>⌫</b> стирає останню цифру, <b>✓</b> відповідає.'}</div>
          <div class="tip muted">Час не рахуємо, думай спокійно.</div>
          <button class="btn ghost" id="run-quit" style="align-self:flex-start">Завершити тест</button>`;
     v.innerHTML = `<div class="quiz"><div class="panel qmain">
-        <div class="qtop"><span class="title">${cfg.title}</span> Приклад ${i + 1} з ${cfg.count} ${dotsHtml(run.marks, cfg.count, i)}</div>
-        ${cfg.timed ? `<div class="fuel">${rocketSvg('width:40px;height:40px;transform:rotate(90deg)')}<div class="bar"><i id="fuel-bar" style="width:${secondsLeft() / EXAM_SECONDS * 100}%"></i></div><b id="fuel-txt"></b></div>` : ''}
+        <div class="qtop"><span class="title">${cfg.title}</span> ${cfg.endless ? `Приклад ${i + 1} · правильно <b style="color:var(--ok)">${right}</b>` : `Приклад ${i + 1} з ${cfg.count} ${dotsHtml(run.marks, cfg.count, i)}`}</div>
+        ${cfg.timed ? `<div class="fuel">${rocketSvg('width:40px;height:40px;transform:rotate(90deg)')}<div class="bar"><i id="fuel-bar" style="width:${secondsLeft() / cfg.seconds * 100}%"></i></div><b id="fuel-txt"></b></div>` : ''}
         <div class="question" style="${cfg.input === 'keypad' ? 'font-size:84px;margin:12px 0' : ''}">${q.a} × ${q.b} = <span class="q">?</span></div>
         <div class="input"></div></div>
       <div class="panel side">${side}</div></div>`;
@@ -324,6 +336,17 @@
     refreshHeader();
     run.marks[run.i] = ok ? 'ok' : 'bad';
     if (!ok) run.wrong.push({ ...q, given: val });
+    if (run.cfg.endless) {
+      // Без паузи: одразу наступний приклад, нові приклади докидаємо порціями.
+      run.last = { a: q.a, b: q.b, val, ok };
+      run.i++;
+      if (run.i >= run.items.length - 2) {
+        const seen = new Set(run.items.slice(-5).map(x => x.key));
+        run.items = run.items.concat(Gen.makeTest({ count: 20, maxEasy: 1, mistakes: Store.mistakes() }).filter(x => !seen.has(x.key)));
+      }
+      renderRun();
+      return;
+    }
     const qEl = $('#view-run .question');
     qEl.innerHTML = `${q.a} × ${q.b} = <span class="q" style="color:${ok ? 'var(--ok)' : 'var(--bad)'}">${val}</span>`;
     if (btn) btn.classList.add(ok ? 'okk' : 'nope');
@@ -344,10 +367,16 @@
     const correct = run.marks.filter(m => m === 'ok').length;
     const secs = Math.round((Date.now() - run.start) / 1000);
     const passed = type === 'exam' ? reason === 'done' && correct === cfg.count : null;
-    if (reason !== 'quit') Store.addResult({ type, score: correct, total: cfg.count, secs, passed });
+    const answered = run.marks.length;
+    if (reason !== 'quit') Store.addResult({ type, score: correct, total: cfg.endless ? answered : cfg.count, secs, passed });
     const timeStr = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
     let title, medal;
-    if (type === 'exam') {
+    if (type === 'minute') {
+      const record = correct > run.best && correct > 0;
+      title = `${correct} ${plural(correct, 'правильна відповідь', 'правильні відповіді', 'правильних відповідей')} за хвилину`;
+      medal = record ? '🏆' : correct >= 15 ? '⭐' : '⏱️';
+      run.sub = record ? `Новий рекорд! Попередній: ${run.best || 'ще не було'}. Усього відповідей: ${answered}.` : `Усього відповідей: ${answered}. Рекорд: ${run.best}.`;
+    } else if (type === 'exam') {
       if (passed) { title = 'Екзамен складено!'; medal = '🏅'; }
       else if (reason === 'timeout') { title = 'Паливо закінчилося'; medal = '⛽'; }
       else { title = 'Екзамен не складено'; medal = '🛸'; }
@@ -356,7 +385,7 @@
       title = ratio === 1 ? 'Ідеально!' : ratio >= 0.8 ? 'Дуже добре!' : ratio >= 0.5 ? 'Непогано!' : 'Треба ще потренуватися';
       medal = ratio === 1 ? '🌟' : ratio >= 0.8 ? '⭐' : '🌙';
     }
-    const sub = type === 'exam'
+    const sub = type === 'minute' ? run.sub : type === 'exam'
       ? (passed ? `Усі ${cfg.count} прикладів за ${timeStr}. Ти отримуєш значок «Космонавт»!` : reason === 'timeout' ? `Встиг ${correct} з ${cfg.count}. Спробуй ще раз, трохи швидше.` : `Правильно ${correct} з ${cfg.count}, до першої помилки.`)
       : `Правильно ${correct} з ${cfg.count}${reason === 'quit' ? ' (тест завершено раніше)' : ''} · час ${timeStr}`;
     const mist = run.wrong.map(w => `<div>${w.a} × ${w.b} = <s>${w.given}</s> <b>${w.a * w.b}</b></div>`).join('');
@@ -387,7 +416,7 @@
     for (let n = 1; n <= 10; n++) { const d = Store.planetDone(n); if (d) done++; gal += planet(n, d ? '' : 'off'); }
     let learned = 0;
     for (const p of Gen.allPairs()) if (Store.level(p.a, p.b) === 'l3') learned++;
-    const names = { simple: 'Простий', manual: 'Своя відповідь', exam: 'Екзамен' };
+    const names = { simple: 'Простий', manual: 'Своя відповідь', exam: 'Екзамен', minute: 'Хвилина' };
     const day = ts => {
       const d = new Date(ts), now = new Date();
       const diff = Math.round((new Date(now.toDateString()) - new Date(d.toDateString())) / 864e5);
