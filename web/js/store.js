@@ -6,6 +6,7 @@
   const empty = () => ({
     name: '',
     theme: null, // null = як у системі
+    lang: null, // null = за мовою системи
     stars: 0,
     pairs: {}, // { "3x4": { ok, bad, streak } }
     history: [], // { date, type, score, total, secs, passed }
@@ -23,6 +24,8 @@
   const Store = {
     get name() { return state.name; },
     set name(v) { state.name = String(v || '').trim().slice(0, 30); save(); },
+    get lang() { return state.lang; },
+    set lang(v) { state.lang = v; save(); },
     get theme() { return state.theme; },
     set theme(v) { state.theme = v; save(); },
     get stars() { return state.stars; },
@@ -69,9 +72,9 @@
       save();
     },
 
-    /** Очищає профіль: ім'я, прогрес, історію. Тема лишається. */
+    /** Очищає профіль: ім'я, прогрес, історію. Тема й мова лишаються. */
     resetProfile() {
-      state = Object.assign(empty(), { theme: state.theme });
+      state = Object.assign(empty(), { theme: state.theme, lang: state.lang });
       save();
     }
   };

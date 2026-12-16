@@ -251,3 +251,8 @@ nav a{cursor:pointer;user-select:none}
 #view-train .kp .display{height:80px;margin-bottom:12px}
 #view-train .kp .key{height:62px}
 #view-train .feedback{margin-top:10px}
+
+/* Мова */
+.lang{height:34px;min-width:46px;padding:0 10px;border-radius:999px;background:var(--panel);border:1px solid var(--panel-b);color:var(--text);font-weight:900;font-size:14px;margin-left:10px}
+.lang:hover{border-color:var(--accent2)}
+.seg.langs{margin-left:0;align-self:flex-start}
